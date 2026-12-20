@@ -672,6 +672,11 @@ figcaption .fnum{display:block;margin:0 0 3px}
 .end-actions{display:flex;gap:8px;margin-top:16px}
 .end-actions button{flex:1;appearance:none;border:1px solid var(--line2);background:rgba(255,255,255,.06);color:var(--text);font-family:'NKufi','NSAr',sans-serif;font-size:13px;padding:11px;border-radius:12px;cursor:pointer}
 .end-actions button:hover{background:rgba(255,255,255,.12)}
+/* structure names as obvious buttons */
+.ident-chip{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 14px;border-radius:999px;border:1px solid rgba(47,224,194,.45);background:rgba(47,224,194,.12);color:var(--text);font-family:'NKufi','NSAr',sans-serif;font-size:13px;cursor:pointer;gap:6px}
+.ident-chip.on{border-color:var(--teal);background:rgba(47,224,194,.22)}
+.ident-chip.done{border-color:rgba(255,196,92,.6);background:rgba(255,196,92,.16);opacity:.85}
+.ident-hint{font-family:'NKufi','NSAr',sans-serif;font-size:12px;line-height:1.7;color:var(--dim);margin:0 0 7px}
 </style>
 </head>
 
@@ -856,7 +861,7 @@ figcaption .fnum{display:block;margin:0 0 3px}
     });
   });
 
-  /* ---------- identify v7 ---------- */
+  /* ---------- identify v11 ---------- */
   var PRISTINE = null;
   try { PRISTINE = document.body.innerHTML; } catch(e) { PRISTINE = null; }
   document.querySelectorAll('.ident').forEach(function(box){
@@ -902,7 +907,13 @@ figcaption .fnum{display:block;margin:0 0 3px}
       chips.appendChild(c);
       return c;
     });
-    if (term && term.parentNode) term.parentNode.insertBefore(chips, term);
+    if (term && term.parentNode) {
+      var hint = document.createElement('div');
+      hint.className = 'ident-hint';
+      hint.textContent = '\u0627\u0636\u063a\u0637 \u0639\u0644\u0649 \u0627\u0633\u0645 \u0627\u0644\u062c\u0632\u0621 \u0641\u0648\u0642 \u0644\u062a\u0639\u0644\u0651\u0645\u0647 \u062a\u0645 \u0628\u0646\u0641\u0633\u0643.';
+      term.parentNode.insertBefore(hint, term);
+      term.parentNode.insertBefore(chips, term);
+    }
 
     var showBtn = document.createElement('button');
     showBtn.type = 'button';
