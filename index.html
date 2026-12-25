@@ -1540,5 +1540,73 @@ figcaption .fnum{display:block;margin:0 0 3px}
 </script>
 
 <script data-goatcounter="https://zayyoussef.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style id="qsnd-css">
+.q-snd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 2px;justify-content:flex-end}
+.q-snd button{appearance:none;-webkit-appearance:none;font-family:'NKufi','NSAr',sans-serif;font-size:12px;line-height:1.2;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:var(--muted);cursor:pointer;min-height:34px}
+.q-snd .replay-snd{border-color:rgba(47,224,194,.45);background:rgba(47,224,194,.10);color:var(--text)}
+.q-snd .mute-snd{display:inline-flex;align-items:center;border-color:rgba(255,196,92,.5);background:rgba(255,196,92,.12);color:var(--amber)}
+</style>
+<script id="qsnd-js">
+/* per-question sound controls: mute and repeat sit right after every question */
+(function(){
+  function build(sec){
+    if(!sec || sec.getAttribute('data-qsnd')==='1') { return; }
+    sec.setAttribute('data-qsnd','1');
+    var bar = sec.querySelector('.topic-bar');
+    if(bar){
+      var oldR = bar.querySelector('.replay-snd'); if(oldR) oldR.parentNode.removeChild(oldR);
+      var oldM = bar.querySelector('.mute-snd'); if(oldM) oldM.parentNode.removeChild(oldM);
+    }
+    var qs = sec.querySelectorAll('.q');
+    for(var i=0;i<qs.length;i++){
+      var q = qs[i];
+      if(q.querySelector('.q-snd')) continue;
+      var wrap = document.createElement('div');
+      wrap.className = 'q-snd';
+      var rb = document.createElement('button');
+      rb.type='button'; rb.className='replay-snd'; rb.textContent='\uD83D\uDD01 \u0643\u0631\u0631 \u0627\u0644\u0635\u0648\u062A';
+      var mb = document.createElement('button');
+      mb.type='button'; mb.className='mute-snd'; mb.textContent='\uD83D\uDD07 \u0643\u062A\u0645 \u0627\u0644\u0635\u0648\u062A';
+      rb.addEventListener('click', function(e){
+        try{
+          e.preventDefault();
+          var qq = this.parentNode.parentNode;
+          var last = (qq && qq.getAttribute('data-last')) || sec.getAttribute('data-last') || 'ok';
+          if(window.__sfx){ window.__sfx(last, true); return; }
+          var g = document.getElementById('replay'); if(g) g.click();
+        }catch(err){}
+      });
+      mb.addEventListener('click', function(e){
+        try{
+          e.preventDefault();
+          var g = document.getElementById('mute'); if(g) g.click();
+          var off = g && g.classList.contains('off');
+          this.textContent = off ? '\uD83D\uDD07 \u0627\u0644\u0635\u0648\u062A \u0645\u0643\u062A\u0648\u0645' : '\uD83D\uDD0A \u0627\u0644\u0635\u0648\u062A \u0634\u063A\u0627\u0644';
+        }catch(err){}
+      });
+      wrap.appendChild(rb); wrap.appendChild(mb);
+      q.appendChild(wrap);
+    }
+    if(!sec.getAttribute('data-lastq')){
+      sec.setAttribute('data-lastq','1');
+      sec.addEventListener('click', function(e){
+        try{
+          var o = e.target && e.target.closest ? e.target.closest('.opt') : null;
+          if(!o) return;
+          var q = o.closest('.q');
+          if(q) q.setAttribute('data-last', o.getAttribute('data-ok')==='1' ? 'ok' : 'no');
+        }catch(err){}
+      }, true);
+    }
+  }
+  function all(){
+    var secs = document.querySelectorAll('.topic');
+    for(var i=0;i<secs.length;i++) build(secs[i]);
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', all); } else { all(); }
+  setTimeout(all, 400);
+  setTimeout(all, 1500);
+})();
+</script>
 </body>
 </html>
